@@ -1,7 +1,13 @@
-export const metadata = {
-  title: "App Router",
-};
+import { getTarefas } from "../data/tarefas";
+import { ListaDeTarefas } from "../components/ListaDeTarefas";
 
-export default function Page() {
-  return <h1>App Router</h1>;
+export default async function Home() {  
+  const tarefas = await getTarefas()
+  return (
+    <main>
+      <h1>Lista de Tarefas</h1>
+      <ListaDeTarefas tarefasIniciais={tarefas}/>
+    </main>
+  )
+  
 }
