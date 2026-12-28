@@ -1,43 +1,64 @@
-# Next.js + Jest
+# Lista de Tarefas — Next.js 15 & Testes Unitários
 
-This example shows how to configure Jest to work with Next.js.
+Aplicação simples de listagem e adição de tarefas desenvolvida com Next.js 15 (App Router) e TypeScript, com testes unitários utilizando Jest e React Testing Library.
 
-This includes Next.js' built-in support for Global CSS, CSS Modules and TypeScript. This example also shows how to use Jest with the App Router and React Server Components.
+## Funcionalidades
 
-> **Note:** Since tests can be co-located alongside other files inside the App Router, we have placed those tests in `app/` to demonstrate this behavior (which is different than `pages/`). You can still place all tests in `__tests__` if you prefer.
+- Listagem inicial de tarefas carregadas no servidor a partir de dados locais simulados (`data/tarefas.ts`).
+- Adição de novas tarefas por meio do formulário controlado `<NovaTarefa />`, com validação para impedir envios vazios ou apenas com espaços.
+- Contagem dinâmica de tarefas usando o hook personalizado `useContadorDeTarefas`.
+- Testes unitários cobrindo o hook isolado (`renderHook`), o componente de formulário e a renderização/interação da página principal.
 
-## Deploy your own
+## Pré-requisitos
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/next.js/tree/canary/examples/with-jest&project-name=with-jest&repository-name=with-jest)
+- Node.js e npm instalados no computador.
 
-## How to Use
+## Instalação
 
-Execute [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) with [npm](https://docs.npmjs.com/cli/init), [Yarn](https://yarnpkg.com/lang/en/docs/cli/create/), or [pnpm](https://pnpm.io) to bootstrap the example:
-
-```bash
-npx create-next-app --example with-jest with-jest-app
-```
-
-```bash
-yarn create next-app --example with-jest with-jest-app
-```
+Clone o repositório, entre na pasta do projeto e instale as dependências exatamente como registradas no `package-lock.json`:
 
 ```bash
-pnpm create next-app --example with-jest with-jest-app
+npm ci
 ```
 
-## Running Tests
+## Executando a Aplicação
+
+Inicie o servidor de desenvolvimento:
 
 ```bash
-npm test
+npm run dev
 ```
+
+Depois, acesse `http://localhost:3000` no navegador.
+
+Para gerar e rodar a versão de produção:
 
 ```bash
-yarn test
+npm run build
+npm start
 ```
 
-```bash
-pnpm test
-```
+## Executando os Testes
 
-Deploy it to the cloud with [Vercel](https://vercel.com/new?utm_source=github&utm_medium=readme&utm_campaign=next-example) ([Documentation](https://nextjs.org/docs/deployment)).
+- **Modo interativo (`watch`):** executa o Jest e continua observando alterações nos arquivos:
+
+  ```bash
+  npm test
+  ```
+
+- **Execução única (CI):** executa toda a suíte uma vez e encerra o processo:
+
+  ```bash
+  npm run test:ci
+  ```
+
+- **Relatório de cobertura (opcional):**
+
+  ```bash
+  npx jest --coverage
+  ```
+
+Os testes cobrem:
+- `tests/useContadorDeTarefas.test.ts`: contagem com lista vazia, lista preenchida e atualização via `rerender`.
+- `tests/NovaTarefa.test.tsx`: renderização, rejeição de campo vazio ou só com espaços, limpeza do erro ao digitar e envio válido com `.trim()`.
+- `tests/page.test.tsx`: renderização assíncrona de `Home()` com as tarefas locais, validação de erro e atualização do contador ao adicionar nova tarefa.
