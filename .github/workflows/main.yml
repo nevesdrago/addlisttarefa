@@ -1,0 +1,22 @@
+
+name: Pipeline CI/CD
+on: 
+  push:
+    branches:
+      - main
+  workflow_dispatch: 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v6
+        
+      - name: Instalação do node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Instalação das dependências
+        run: npm install
+      - name: Rodar o build 
+        run: npm run build
